@@ -41,12 +41,12 @@ jobs:
       - name: Install Copilot CLI
         run: npm install -g @github/copilot
 
-      - name: Run Codex model
+      - name: Run Copilot CLI
         id: run_codex
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          copilot --model gpt-5.3-codex \
+          copilot \
             -p "$(cat .github/codex/automation.md)" -s \
             --disable-builtin-mcps \
             --available-tools='bash,view,grep,glob' \

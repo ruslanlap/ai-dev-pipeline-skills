@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-The portable Agent Skill lives in `skills/ai-dev-pipeline/`, with its entry point in `SKILL.md` and stage-specific guidance in `references/`. Project discovery links point to it from `.agents/skills/` and `.claude/skills/`; keep only one canonical copy. Its keyless Copilot CLI automation uses a Codex model and lives in `.github/workflows/ai-pipeline.yml` and `.github/codex/automation.md`; `tests/workflow.test.mjs` checks comment handling. Five earlier, demo-specific skills remain in `skills/triage/`, `feature-spec/`, `implement/`, `bug-agent/`, and `pr-review/`; their common instructions are in `skills/_shared/`. `README.md` explains installation; `LICENSE` contains the project license. There is no application source or asset bundle here.
+The portable Agent Skill lives in `skills/ai-dev-pipeline/`, with its entry point in `SKILL.md` and stage-specific guidance in `references/`. Project discovery links point to it from `.agents/skills/` and `.claude/skills/`; keep only one canonical copy. Its keyless Copilot CLI automation uses Copilot CLI's default model and lives in `.github/workflows/ai-pipeline.yml` and `.github/codex/automation.md`; `tests/workflow.test.mjs` checks comment handling. Five earlier, demo-specific skills remain in `skills/triage/`, `feature-spec/`, `implement/`, `bug-agent/`, and `pr-review/`; their common instructions are in `skills/_shared/`. `README.md` explains installation; `LICENSE` contains the project license. There is no application source or asset bundle here.
 
 ## Development & Validation Commands
 

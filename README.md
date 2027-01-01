@@ -39,7 +39,7 @@ The skill selects only the requested stage. It follows the target repository's `
 
 ## GitHub Actions automation
 
-The [workflow](.github/workflows/ai-pipeline.yml) runs the `gpt-5.3-codex` model through GitHub Copilot CLI for three events; the skill itself is agent-independent:
+The [workflow](.github/workflows/ai-pipeline.yml) uses GitHub Copilot CLI's default model for three events; the skill itself is agent-independent:
 
 - Add `ai:triage` to an issue for code-grounded triage.
 - Add `ai:spec` to an issue for a feature specification.
@@ -47,7 +47,7 @@ The [workflow](.github/workflows/ai-pipeline.yml) runs the `gpt-5.3-codex` model
 
 Create the two labels and ensure the repository owner has GitHub Copilot access. No API key or repository secret is needed: Actions supplies `GITHUB_TOKEN` with `copilot-requests: write`. Usage counts against the owner's Copilot entitlement; organizations must enable the Copilot CLI billing policy. The AI job has read-only repository permissions and no GitHub write permission; a separate job creates or updates one bot comment per stage. PR review uses the base commit's instructions and inspects the proposed commit through Git, without running PR code. The workflow does not implement code, approve specs, or merge PRs. To use it in another repository, copy `.github/workflows/ai-pipeline.yml`, `.github/codex/automation.md`, `skills/ai-dev-pipeline/`, and the discovery links under `.agents/skills/` and `.claude/skills/`.
 
-The workflow follows [GitHub's keyless Copilot CLI guidance](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli-in-actions). The model is Codex, but the Actions billing and authentication are provided by GitHub Copilot.
+The workflow follows [GitHub's keyless Copilot CLI guidance](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli-in-actions).
 
 ## Earlier skills
 
